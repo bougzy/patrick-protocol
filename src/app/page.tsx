@@ -28,8 +28,9 @@ const LiteScene = dynamic(() => import("@/components/three/LiteScene").then((mod
 });
 
 export default function Home() {
-  const [isLoading, setIsLoading] = useState(true);
-  const [loadingProgress, setLoadingProgress] = useState(0);
+  // Skip loading screen entirely - go straight to terminal
+  const [isLoading, setIsLoading] = useState(false);
+  const [loadingProgress, setLoadingProgress] = useState(1);
   const [terminalComplete, setTerminalComplete] = useState(false);
   const [showMainContent, setShowMainContent] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
@@ -46,22 +47,7 @@ export default function Home() {
   const useLiteMode = device.isMobile || device.reducedMotion || performance.shouldUseLiteMode;
   const use3D = !device.reducedMotion && !skipToContent;
 
-  // Fast loading - complete in ~1 second
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setLoadingProgress((prev) => {
-        if (prev >= 1) {
-          clearInterval(interval);
-          setIsLoading(false);
-          return 1;
-        }
-        // Fast progress - complete in about 1 second
-        return Math.min(prev + 0.25, 1);
-      });
-    }, 100);
-
-    return () => clearInterval(interval);
-  }, []);
+  // Loading is skipped - terminal starts immediately
 
   // Handle scroll progress
   useEffect(() => {

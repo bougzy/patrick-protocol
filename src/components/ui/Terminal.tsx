@@ -17,12 +17,10 @@ export function Terminal({ onComplete, onAccessGranted }: TerminalProps) {
 
   useEffect(() => {
     if (currentLogIndex >= TERMINAL_LOGS.length) {
-      // All logs displayed, show access granted immediately
-      const timer = setTimeout(() => {
-        setShowAccessGranted(true);
-        onAccessGranted();
-      }, 100);
-      return () => clearTimeout(timer);
+      // All logs displayed, show access granted INSTANTLY
+      setShowAccessGranted(true);
+      onAccessGranted();
+      return;
     }
 
     const log = TERMINAL_LOGS[currentLogIndex];
@@ -40,11 +38,11 @@ export function Terminal({ onComplete, onAccessGranted }: TerminalProps) {
 
   useEffect(() => {
     if (showAccessGranted) {
-      // Give users time to see ACCESS GRANTED before exiting
+      // Show ACCESS GRANTED for 600ms then exit fast
       const timer = setTimeout(() => {
         setIsExiting(true);
-        setTimeout(onComplete, 400);
-      }, 1200);
+        setTimeout(onComplete, 300);
+      }, 600);
       return () => clearTimeout(timer);
     }
   }, [showAccessGranted, onComplete]);
@@ -54,8 +52,8 @@ export function Terminal({ onComplete, onAccessGranted }: TerminalProps) {
     onAccessGranted();
     setTimeout(() => {
       setIsExiting(true);
-      setTimeout(onComplete, 400);
-    }, 800);
+      setTimeout(onComplete, 200);
+    }, 400);
   }, [onAccessGranted, onComplete]);
 
   return (
@@ -66,10 +64,10 @@ export function Terminal({ onComplete, onAccessGranted }: TerminalProps) {
           initial={{ opacity: 1 }}
           exit={{
             opacity: 0,
-            scale: 1.5,
-            filter: "blur(20px)",
+            scale: 1.2,
+            filter: "blur(10px)",
           }}
-          transition={{ duration: 0.8, ease: "easeInOut" }}
+          transition={{ duration: 0.4, ease: "easeOut" }}
         >
           {/* Background grid */}
           <div className="absolute inset-0 opacity-10">
@@ -86,9 +84,9 @@ export function Terminal({ onComplete, onAccessGranted }: TerminalProps) {
           {/* Terminal window */}
           <motion.div
             className="relative mx-4 w-full max-w-2xl"
-            initial={{ scale: 0.9, opacity: 0 }}
+            initial={{ scale: 0.95, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
-            transition={{ duration: 0.5 }}
+            transition={{ duration: 0.2 }}
           >
             {/* Glass terminal effect */}
             <div className="glass glow-box relative overflow-hidden rounded-lg">
@@ -181,13 +179,13 @@ export function Terminal({ onComplete, onAccessGranted }: TerminalProps) {
               </div>
             </div>
 
-            {/* Skip button */}
+            {/* Skip button - appears immediately */}
             <motion.button
               onClick={skipIntro}
               className="absolute -bottom-12 left-1/2 -translate-x-1/2 font-mono text-xs text-gray-500 transition-colors hover:text-cyber-cyan"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ delay: 1 }}
+              transition={{ delay: 0.2 }}
             >
               [PRESS TO SKIP]
             </motion.button>
