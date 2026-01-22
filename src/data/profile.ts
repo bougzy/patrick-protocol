@@ -165,20 +165,20 @@ export const EDUCATION = {
   description: "Strong foundation in logical thinking, data analysis, and problem-solving that underpins all software engineering decisions.",
 } as const;
 
-// INSTANT terminal logs - completes in 500ms
+// Terminal logs - smooth paced, completes in ~1.5 seconds
 export const TERMINAL_LOGS = [
   { text: "Initializing system...", delay: 0 },
-  { text: "[OK] Next.js........... loaded", delay: 30 },
-  { text: "[OK] TypeScript........ loaded", delay: 60 },
-  { text: "[OK] React 19.......... loaded", delay: 90 },
-  { text: "[OK] Node.js........... loaded", delay: 120 },
-  { text: "[OK] Three.js.......... loaded", delay: 150 },
-  { text: "[OK] Database.......... connected", delay: 180 },
-  { text: "", delay: 210 },
-  { text: "═══════════════════════════════════════════", delay: 240 },
-  { text: "  PATRICK UBONG KINGSLEY", delay: 300 },
-  { text: "  Full-Stack Software Engineer", delay: 360 },
-  { text: "═══════════════════════════════════════════", delay: 420 },
-  { text: "", delay: 450 },
-  { text: "Authenticating...", delay: 480 },
+  { text: "[OK] Next.js........... loaded", delay: 100 },
+  { text: "[OK] TypeScript........ loaded", delay: 200 },
+  { text: "[OK] React 19.......... loaded", delay: 300 },
+  { text: "[OK] Node.js........... loaded", delay: 400 },
+  { text: "[OK] Three.js.......... loaded", delay: 500 },
+  { text: "[OK] Database.......... connected", delay: 600 },
+  { text: "", delay: 700 },
+  { text: "═══════════════════════════════════════════", delay: 800 },
+  { text: "  PATRICK UBONG KINGSLEY", delay: 950 },
+  { text: "  Full-Stack Software Engineer", delay: 1100 },
+  { text: "═══════════════════════════════════════════", delay: 1250 },
+  { text: "", delay: 1350 },
+  { text: "Authenticating...", delay: 1450 },
 ] as const;

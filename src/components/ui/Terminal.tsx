@@ -38,11 +38,11 @@ export function Terminal({ onComplete, onAccessGranted }: TerminalProps) {
 
   useEffect(() => {
     if (showAccessGranted) {
-      // Show ACCESS GRANTED for 600ms then exit fast
+      // Show ACCESS GRANTED for 1.2 seconds so it's fully visible
       const timer = setTimeout(() => {
         setIsExiting(true);
         setTimeout(onComplete, 300);
-      }, 600);
+      }, 1200);
       return () => clearTimeout(timer);
     }
   }, [showAccessGranted, onComplete]);
@@ -139,28 +139,28 @@ export function Terminal({ onComplete, onAccessGranted }: TerminalProps) {
                 <AnimatePresence>
                   {showAccessGranted && (
                     <motion.div
-                      initial={{ opacity: 0, scale: 0.5 }}
+                      initial={{ opacity: 0, scale: 0.8 }}
                       animate={{ opacity: 1, scale: 1 }}
-                      transition={{ duration: 0.3, ease: "easeOut" }}
-                      className="mt-8 text-center"
+                      transition={{ duration: 0.4, ease: "easeOut" }}
+                      className="mt-6 flex flex-col items-center justify-center"
                     >
                       <motion.div
-                        className="inline-block rounded-lg border-2 border-green-400 bg-green-500/30 px-8 py-4 backdrop-blur-sm"
-                        initial={{ boxShadow: "0 0 0px rgba(16, 185, 129, 0)" }}
+                        className="rounded-xl border-4 border-green-400 bg-green-500/40 px-12 py-6 backdrop-blur-md"
+                        initial={{ boxShadow: "0 0 0px rgba(74, 222, 128, 0)" }}
                         animate={{
                           boxShadow: [
-                            "0 0 20px rgba(74, 222, 128, 0.4), inset 0 0 20px rgba(74, 222, 128, 0.1)",
-                            "0 0 40px rgba(74, 222, 128, 0.8), inset 0 0 30px rgba(74, 222, 128, 0.2)",
-                            "0 0 20px rgba(74, 222, 128, 0.4), inset 0 0 20px rgba(74, 222, 128, 0.1)",
+                            "0 0 30px rgba(74, 222, 128, 0.5), inset 0 0 20px rgba(74, 222, 128, 0.2)",
+                            "0 0 60px rgba(74, 222, 128, 0.9), inset 0 0 40px rgba(74, 222, 128, 0.3)",
+                            "0 0 30px rgba(74, 222, 128, 0.5), inset 0 0 20px rgba(74, 222, 128, 0.2)",
                           ],
                         }}
                         transition={{
-                          duration: 0.8,
+                          duration: 0.6,
                           repeat: Infinity,
                           ease: "easeInOut",
                         }}
                       >
-                        <span className="text-xl font-bold tracking-wider text-green-400 drop-shadow-[0_0_10px_rgba(74,222,128,0.8)]">
+                        <span className="text-2xl font-bold tracking-widest text-green-400 drop-shadow-[0_0_15px_rgba(74,222,128,1)]">
                           ACCESS GRANTED
                         </span>
                       </motion.div>
@@ -168,8 +168,8 @@ export function Terminal({ onComplete, onAccessGranted }: TerminalProps) {
                       <motion.p
                         initial={{ opacity: 0, y: 10 }}
                         animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 0.3 }}
-                        className="mt-6 text-lg text-cyber-cyan"
+                        transition={{ delay: 0.4 }}
+                        className="mt-6 text-lg font-medium text-cyber-cyan"
                       >
                         Initializing 3D environment...
                       </motion.p>
