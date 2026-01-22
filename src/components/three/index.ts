@@ -8,3 +8,4 @@ export { ProjectMonolith, ProjectMonoliths } from "./ProjectMonolith";
 export { CareerTimeline } from "./CareerTimeline";
 export { EducationGrid } from "./EducationGrid";
 export { ContactPortal } from "./ContactPortal";
+export { LiteScene } from "./LiteScene";

@@ -3,7 +3,7 @@
 import { useState, useCallback, useEffect, useRef } from "react";
 import dynamic from "next/dynamic";
 import { motion, AnimatePresence } from "framer-motion";
-import { Terminal, Navigation, ScrollProgress, ContactModal, LoadingScreen } from "@/components/ui";
+import { Terminal, Navigation, ScrollProgress, ContactModal, LoadingScreen, FloatingContact } from "@/components/ui";
 import {
   HeroSection,
   SkillsSection,
@@ -12,14 +12,18 @@ import {
   EducationSection,
   ContactSection,
 } from "@/components/sections";
-import { useDevice } from "@/hooks";
+import { useDevice, usePerformance } from "@/hooks";
 
-// Dynamically import 3D scene to avoid SSR issues
+// Dynamically import 3D scenes to avoid SSR issues
 const Scene = dynamic(() => import("@/components/three/Scene").then((mod) => mod.Scene), {
   ssr: false,
 });
 
 const Experience = dynamic(() => import("@/components/Experience").then((mod) => mod.Experience), {
+  ssr: false,
+});
+
+const LiteScene = dynamic(() => import("@/components/three/LiteScene").then((mod) => mod.LiteScene), {
   ssr: false,
 });
 
@@ -31,22 +35,47 @@ export default function Home() {
   const [scrollProgress, setScrollProgress] = useState(0);
   const [currentSection, setCurrentSection] = useState(0);
   const [isContactOpen, setIsContactOpen] = useState(false);
+  const [skipToContent, setSkipToContent] = useState(false);
 
   const device = useDevice();
+  const performance = usePerformance();
   const mainRef = useRef<HTMLDivElement>(null);
+  const loadStartTime = useRef(Date.now());
 
-  // Simulate loading progress
+  // Determine which 3D mode to use
+  const useLiteMode = device.isMobile || device.reducedMotion || performance.shouldUseLiteMode;
+  const use3D = !device.reducedMotion && !skipToContent;
+
+  // Smarter loading with timeout
   useEffect(() => {
+    const maxLoadTime = 6000; // 6 second max load time
+    const minLoadTime = 1500; // Minimum 1.5 seconds to show loading
+
     const interval = setInterval(() => {
       setLoadingProgress((prev) => {
-        if (prev >= 1) {
+        const elapsed = Date.now() - loadStartTime.current;
+
+        // If we've exceeded max time, jump to complete
+        if (elapsed > maxLoadTime) {
           clearInterval(interval);
-          setTimeout(() => setIsLoading(false), 500);
+          setIsLoading(false);
           return 1;
         }
-        return prev + 0.1;
+
+        // Normal progress
+        if (prev >= 1) {
+          clearInterval(interval);
+          // Ensure minimum load time for smooth UX
+          const remaining = Math.max(0, minLoadTime - elapsed);
+          setTimeout(() => setIsLoading(false), remaining);
+          return 1;
+        }
+
+        // Faster initial progress, slower at the end (feels more natural)
+        const increment = prev < 0.7 ? 0.15 : 0.05;
+        return Math.min(prev + increment, 1);
       });
-    }, 150);
+    }, 200);
 
     return () => clearInterval(interval);
   }, []);
@@ -66,6 +95,14 @@ export default function Home() {
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, [showMainContent]);
+
+  const handleSkipLoading = useCallback(() => {
+    setSkipToContent(true);
+    setIsLoading(false);
+    setTerminalComplete(true);
+    setShowMainContent(true);
+    document.body.classList.remove("no-scroll");
+  }, []);
 
   const handleAccessGranted = useCallback(() => {
     // Start showing main content but keep terminal overlay
@@ -116,7 +153,12 @@ export default function Home() {
     <>
       {/* Loading screen */}
       <AnimatePresence>
-        {isLoading && <LoadingScreen progress={loadingProgress} />}
+        {isLoading && (
+          <LoadingScreen
+            progress={loadingProgress}
+            onSkip={handleSkipLoading}
+          />
+        )}
       </AnimatePresence>
 
       {/* Terminal boot sequence */}
@@ -138,8 +180,8 @@ export default function Home() {
             animate={{ opacity: 1 }}
             transition={{ duration: 1 }}
           >
-            {/* 3D Canvas - Only on desktop */}
-            {!device.isMobile && !device.reducedMotion && (
+            {/* Full 3D Canvas - Desktop with good performance */}
+            {use3D && !useLiteMode && (
               <Scene>
                 <Experience
                   scrollProgress={scrollProgress}
@@ -149,8 +191,13 @@ export default function Home() {
               </Scene>
             )}
 
-            {/* Mobile background fallback */}
-            {(device.isMobile || device.reducedMotion) && (
+            {/* Lite 3D Canvas - Mobile or lower performance */}
+            {use3D && useLiteMode && (
+              <LiteScene scrollProgress={scrollProgress} />
+            )}
+
+            {/* Static background fallback - reduced motion or skipped */}
+            {!use3D && (
               <div className="fixed inset-0 z-0">
                 <div
                   className="h-full w-full"
@@ -159,7 +206,6 @@ export default function Home() {
                       "radial-gradient(ellipse at center, #0d1117 0%, #0a0a0f 100%)",
                   }}
                 />
-                {/* Animated gradient overlay */}
                 <div
                   className="absolute inset-0 opacity-30"
                   style={{
@@ -180,40 +226,49 @@ export default function Home() {
             {/* Scroll progress indicator */}
             <ScrollProgress progress={scrollProgress} visible={showMainContent} />
 
+            {/* Persistent floating contact button */}
+            <FloatingContact visible={showMainContent} />
+
+            {/* Performance indicator (dev only - remove in production) */}
+            {process.env.NODE_ENV === "development" && (
+              <div className="fixed bottom-4 right-24 z-40 rounded bg-black/50 px-2 py-1 font-mono text-xs text-gray-400">
+                {performance.fps} FPS | {useLiteMode ? "LITE" : "FULL"}
+              </div>
+            )}
+
             {/* Content sections overlay */}
             <main className="content-overlay relative z-10">
-              {/* Section spacers for scroll - each section takes viewport height */}
               <div
                 id="identity"
-                className={`${device.isMobile || device.reducedMotion ? "" : "pointer-events-none"}`}
+                className={`${useLiteMode ? "" : "pointer-events-none"}`}
               >
                 <HeroSection visible />
               </div>
 
               <div
                 id="skills"
-                className={`${device.isMobile || device.reducedMotion ? "" : "pointer-events-none"}`}
+                className={`${useLiteMode ? "" : "pointer-events-none"}`}
               >
                 <SkillsSection visible />
               </div>
 
               <div
                 id="projects"
-                className={`${device.isMobile || device.reducedMotion ? "" : "pointer-events-none"}`}
+                className={`${useLiteMode ? "" : "pointer-events-none"}`}
               >
                 <ProjectsSection visible />
               </div>
 
               <div
                 id="experience"
-                className={`${device.isMobile || device.reducedMotion ? "" : "pointer-events-none"}`}
+                className={`${useLiteMode ? "" : "pointer-events-none"}`}
               >
                 <ExperienceSection visible />
               </div>
 
               <div
                 id="education"
-                className={`${device.isMobile || device.reducedMotion ? "" : "pointer-events-none"}`}
+                className={`${useLiteMode ? "" : "pointer-events-none"}`}
               >
                 <EducationSection visible />
               </div>
