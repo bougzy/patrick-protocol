@@ -16,11 +16,11 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://patrickkingsley.dev"),
-  title: "Patrick Kingsley | Full-Stack Software Engineer",
+  title: "Patrick Ubong Kingsley | Full-Stack Software Engineer",
   description:
     "Full-Stack Software Engineer with 6+ years experience building production-grade web and mobile applications. Specializing in React, Next.js, Node.js, and React Native.",
   keywords: [
-    "Patrick Kingsley",
+    "Patrick Ubong Kingsley",
     "Full-Stack Developer",
     "Software Engineer",
     "React Developer",
@@ -37,8 +37,8 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: "https://patrickkingsley.dev",
-    siteName: "Patrick Kingsley Portfolio",
-    title: "Patrick Kingsley | Full-Stack Software Engineer",
+    siteName: "Patrick Ubong Kingsley Portfolio",
+    title: "Patrick Ubong Kingsley | Full-Stack Software Engineer",
     description:
       "Full-Stack Software Engineer with 6+ years experience building production-grade web and mobile applications.",
     images: [
@@ -46,13 +46,13 @@ export const metadata: Metadata = {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Patrick Kingsley - Full-Stack Software Engineer",
+        alt: "Patrick Ubong Kingsley - Full-Stack Software Engineer",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Patrick Kingsley | Full-Stack Software Engineer",
+    title: "Patrick Ubong Kingsley | Full-Stack Software Engineer",
     description:
       "Full-Stack Software Engineer with 6+ years experience building production-grade web and mobile applications.",
     images: ["/og-image.png"],

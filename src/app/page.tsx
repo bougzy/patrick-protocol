@@ -46,36 +46,19 @@ export default function Home() {
   const useLiteMode = device.isMobile || device.reducedMotion || performance.shouldUseLiteMode;
   const use3D = !device.reducedMotion && !skipToContent;
 
-  // Smarter loading with timeout
+  // Fast loading - complete in ~1 second
   useEffect(() => {
-    const maxLoadTime = 6000; // 6 second max load time
-    const minLoadTime = 1500; // Minimum 1.5 seconds to show loading
-
     const interval = setInterval(() => {
       setLoadingProgress((prev) => {
-        const elapsed = Date.now() - loadStartTime.current;
-
-        // If we've exceeded max time, jump to complete
-        if (elapsed > maxLoadTime) {
+        if (prev >= 1) {
           clearInterval(interval);
           setIsLoading(false);
           return 1;
         }
-
-        // Normal progress
-        if (prev >= 1) {
-          clearInterval(interval);
-          // Ensure minimum load time for smooth UX
-          const remaining = Math.max(0, minLoadTime - elapsed);
-          setTimeout(() => setIsLoading(false), remaining);
-          return 1;
-        }
-
-        // Faster initial progress, slower at the end (feels more natural)
-        const increment = prev < 0.7 ? 0.15 : 0.05;
-        return Math.min(prev + increment, 1);
+        // Fast progress - complete in about 1 second
+        return Math.min(prev + 0.25, 1);
       });
-    }, 200);
+    }, 100);
 
     return () => clearInterval(interval);
   }, []);

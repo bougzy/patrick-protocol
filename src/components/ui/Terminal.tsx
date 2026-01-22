@@ -17,11 +17,11 @@ export function Terminal({ onComplete, onAccessGranted }: TerminalProps) {
 
   useEffect(() => {
     if (currentLogIndex >= TERMINAL_LOGS.length) {
-      // All logs displayed, show access granted
+      // All logs displayed, show access granted immediately
       const timer = setTimeout(() => {
         setShowAccessGranted(true);
         onAccessGranted();
-      }, 500);
+      }, 100);
       return () => clearTimeout(timer);
     }
 
@@ -40,11 +40,11 @@ export function Terminal({ onComplete, onAccessGranted }: TerminalProps) {
 
   useEffect(() => {
     if (showAccessGranted) {
-      // Trigger exit animation quickly after showing access granted
+      // Exit very quickly after showing access granted
       const timer = setTimeout(() => {
         setIsExiting(true);
-        setTimeout(onComplete, 500);
-      }, 800);
+        setTimeout(onComplete, 300);
+      }, 400);
       return () => clearTimeout(timer);
     }
   }, [showAccessGranted, onComplete]);
@@ -54,8 +54,8 @@ export function Terminal({ onComplete, onAccessGranted }: TerminalProps) {
     onAccessGranted();
     setTimeout(() => {
       setIsExiting(true);
-      setTimeout(onComplete, 500);
-    }, 500);
+      setTimeout(onComplete, 200);
+    }, 200);
   }, [onAccessGranted, onComplete]);
 
   return (
