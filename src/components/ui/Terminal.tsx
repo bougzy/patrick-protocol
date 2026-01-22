@@ -106,7 +106,7 @@ export function Terminal({ onComplete, onAccessGranted }: TerminalProps) {
               </div>
 
               {/* Terminal content */}
-              <div className="h-[400px] overflow-hidden p-4 font-mono text-sm">
+              <div className="h-[500px] overflow-hidden p-4 font-mono text-sm">
                 <div className="space-y-1">
                   {logs.map((log, index) => (
                     <motion.div
