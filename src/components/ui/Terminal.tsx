@@ -40,11 +40,11 @@ export function Terminal({ onComplete, onAccessGranted }: TerminalProps) {
 
   useEffect(() => {
     if (showAccessGranted) {
-      // Trigger exit animation after showing access granted
+      // Trigger exit animation quickly after showing access granted
       const timer = setTimeout(() => {
         setIsExiting(true);
-        setTimeout(onComplete, 800);
-      }, 1500);
+        setTimeout(onComplete, 500);
+      }, 800);
       return () => clearTimeout(timer);
     }
   }, [showAccessGranted, onComplete]);

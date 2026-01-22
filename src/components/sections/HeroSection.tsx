@@ -13,15 +13,16 @@ export function HeroSection({ visible }: HeroSectionProps) {
   return (
     <section className="relative flex min-h-screen items-center justify-center px-4">
       <div className="relative z-10 text-center">
-        {/* Main title */}
+        {/* Main title - Full name: Patrick Ubong Kingsley */}
         <motion.div
           initial={{ opacity: 0, y: 50 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2 }}
         >
           <h1 className="mb-4 font-mono text-4xl font-bold tracking-tight text-white md:text-6xl lg:text-7xl">
-            <span className="block text-cyber-cyan">{PROFILE.name.split(" ")[0].toUpperCase()}</span>
-            <span className="block text-white">{PROFILE.name.split(" ")[1].toUpperCase()}</span>
+            <span className="block text-cyber-cyan">PATRICK</span>
+            <span className="block text-cyber-purple">UBONG</span>
+            <span className="block text-white">KINGSLEY</span>
           </h1>
         </motion.div>
 
