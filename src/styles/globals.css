@@ -88,27 +88,26 @@ html.lenis body {
   text-shadow: 0 0 5px currentColor;
 }
 
-/* Glow effects */
+/* Glow effects - subtle and professional */
 .glow-text {
   text-shadow:
-    0 0 10px var(--cyber-cyan),
-    0 0 20px var(--cyber-cyan),
-    0 0 30px var(--cyber-cyan);
+    0 0 6px var(--cyber-cyan),
+    0 0 12px rgba(0, 245, 255, 0.4);
 }
 
 .glow-box {
   box-shadow:
-    0 0 20px rgba(0, 245, 255, 0.3),
-    0 0 40px rgba(0, 245, 255, 0.1),
-    inset 0 0 60px rgba(0, 245, 255, 0.05);
+    0 0 10px rgba(0, 245, 255, 0.15),
+    0 0 20px rgba(0, 245, 255, 0.05),
+    inset 0 0 30px rgba(0, 245, 255, 0.03);
 }
 
-/* Glass morphism */
+/* Glass morphism - darker for better text contrast */
 .glass {
-  background: rgba(13, 13, 20, 0.7);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(0, 245, 255, 0.2);
+  background: rgba(8, 8, 16, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(0, 245, 255, 0.12);
 }
 
 /* Scan line overlay */
@@ -206,8 +205,8 @@ html.lenis body {
 }
 
 .cyber-button:hover {
-  background: rgba(0, 245, 255, 0.1);
-  box-shadow: 0 0 20px rgba(0, 245, 255, 0.4);
+  background: rgba(0, 245, 255, 0.08);
+  box-shadow: 0 0 15px rgba(0, 245, 255, 0.25);
 }
 
 .cyber-button:hover::before {
@@ -223,8 +222,8 @@ html.lenis body {
 @media (max-width: 768px) {
   .glow-text {
     text-shadow:
-      0 0 5px var(--cyber-cyan),
-      0 0 10px var(--cyber-cyan);
+      0 0 4px var(--cyber-cyan),
+      0 0 8px rgba(0, 245, 255, 0.3);
   }
 }
 

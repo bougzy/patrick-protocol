@@ -12,6 +12,8 @@ export function HeroSection({ visible }: HeroSectionProps) {
 
   return (
     <section className="relative flex min-h-screen items-center justify-center px-4">
+      {/* Dark overlay for better text readability */}
+      <div className="absolute inset-0 bg-gradient-to-b from-cyber-black/60 via-cyber-black/40 to-cyber-black/60" />
       <div className="relative z-10 text-center">
         {/* Main title - Full name: Patrick Ubong Kingsley */}
         <motion.div

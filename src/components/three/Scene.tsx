@@ -48,9 +48,9 @@ export function Scene({ children, className = "" }: SceneProps) {
           factor={1}
         >
           <Suspense fallback={null}>
-            <ambientLight intensity={0.1} />
-            <pointLight position={[10, 10, 10]} intensity={0.5} color="#00f5ff" />
-            <pointLight position={[-10, -10, -10]} intensity={0.3} color="#8b5cf6" />
+            <ambientLight intensity={0.05} />
+            <pointLight position={[10, 10, 10]} intensity={0.25} color="#00f5ff" />
+            <pointLight position={[-10, -10, -10]} intensity={0.15} color="#8b5cf6" />
             {children}
             <PostProcessing />
           </Suspense>
@@ -65,20 +65,20 @@ function PostProcessing() {
   return (
     <EffectComposer multisampling={0}>
       <Bloom
-        intensity={0.8}
-        luminanceThreshold={0.2}
+        intensity={0.4}
+        luminanceThreshold={0.3}
         luminanceSmoothing={0.9}
         mipmapBlur
       />
       <ChromaticAberration
         blendFunction={BlendFunction.NORMAL}
-        offset={new THREE.Vector2(0.0005, 0.0005)}
+        offset={new THREE.Vector2(0.0003, 0.0003)}
         radialModulation={false}
         modulationOffset={0}
       />
       <Vignette
-        offset={0.3}
-        darkness={0.7}
+        offset={0.2}
+        darkness={0.8}
         blendFunction={BlendFunction.NORMAL}
       />
     </EffectComposer>

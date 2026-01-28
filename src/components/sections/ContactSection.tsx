@@ -13,7 +13,9 @@ export function ContactSection({ visible, onContactClick }: ContactSectionProps)
 
   return (
     <section className="relative min-h-screen px-4 py-20">
-      <div className="mx-auto max-w-4xl">
+      {/* Dark overlay for better text readability */}
+      <div className="absolute inset-0 bg-gradient-to-b from-cyber-black/50 via-cyber-black/70 to-cyber-black/50" />
+      <div className="relative z-10 mx-auto max-w-4xl">
         {/* Section header */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
